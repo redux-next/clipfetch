@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipFetch — Video Downloader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav"><div class="brand"><span class="mark">▶</span> ClipFetch</div><span class="tag">PERSONAL VIDEO TOOL</span></nav>
+    <section class="hero">
+      <div class="eyebrow">SAVE VIDEOS YOU'RE ALLOWED TO DOWNLOAD</div>
+      <h1>Your video.<br><em>One simple link.</em></h1>
+      <p class="sub">Paste a public video URL and download an available format in a few clicks.</p>
+      <form class="download-form" action="{{ url_for('download') }}" method="post">
+        <label for="url">VIDEO URL</label>
+        <div class="input-row">
+          <input id="url" name="url" type="url" placeholder="https://example.com/video" required>
+          <button type="submit">Download <span>↗</span></button>
+        </div>
+        <p class="hint">Works with sites supported by yt-dlp, subject to each site's access rules.</p>
+      </form>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="notice">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+    </section>
+    <section class="notes">
+      <div><b>01</b><h3>Paste a link</h3><p>Use a public video page URL.</p></div>
+      <div><b>02</b><h3>Fetch the video</h3><p>The server checks the source and retrieves an available format.</p></div>
+      <div><b>03</b><h3>Save your file</h3><p>Your browser downloads the resulting file.</p></div>
+    </section>
+    <footer>Only download content you own or have permission to save. This tool does not bypass DRM, paywalls, or access controls.</footer>
+  </main>
+</body>
+</html>
